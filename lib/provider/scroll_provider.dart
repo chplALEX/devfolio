@@ -7,7 +7,7 @@ class ScrollProvider extends ChangeNotifier {
 
   ScrollController get controller => scrollController;
 
-  scroll(int index) {
+  void scroll(int index) {
     double offset = index == 1
         ? 270
         : index == 2
@@ -22,7 +22,7 @@ class ScrollProvider extends ChangeNotifier {
     );
   }
 
-  scrollMobile(int index) {
+  void scrollMobile(int index) {
     double offset = index == 1
         ? 290
         : index == 2

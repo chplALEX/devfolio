@@ -4,11 +4,11 @@ import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AppDI {
-  static providesCommonModule() {
+  static void providesCommonModule() {
     GetIt.I.registerSingletonAsync(() => SharedPreferences.getInstance());
   }
 
-  static providesDataModule() {
+  static void providesDataModule() {
     GetIt.I.registerLazySingleton(() => const TableManager());
     GetIt.I.registerLazySingleton(() => AppRepository(GetIt.I.get()));
   }

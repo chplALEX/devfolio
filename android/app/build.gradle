@@ -1,6 +1,5 @@
- plugins {
+plugins {
     id "com.android.application"
-    id "kotlin-android"
     id "dev.flutter.flutter-gradle-plugin"
 }
 
@@ -25,7 +24,7 @@ if (flutterVersionName == null) {
 android {
     namespace 'com.chplalex.folio'
 
-    compileSdkVersion 36
+    compileSdkVersion 37
 
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
@@ -34,7 +33,7 @@ android {
     defaultConfig {
         applicationId "com.chplalex.folio"
         minSdkVersion flutter.minSdkVersion
-        targetSdkVersion 36
+        targetSdkVersion 37
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
     }
@@ -46,12 +45,14 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
     }
+}
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21
     }
 }
 

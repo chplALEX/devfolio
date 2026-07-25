@@ -76,13 +76,13 @@ class Sources {
 }
 
 const _socialData = [
-  (iconData: FontAwesomeIcons.linkedin, url: 'https://www.linkedin.com/in/alex-elpern/'),
-  (iconData: FontAwesomeIcons.github, url: 'https://github.com/chplalex'),
+  (faIconData: FontAwesomeIcons.linkedin, url: 'https://www.linkedin.com/in/alex-elpern/'),
+  (faIconData: FontAwesomeIcons.github, url: 'https://github.com/chplalex'),
 ];
 
 final socialItems = _socialData
     .map((data) => SocialItem(
-          iconData: data.iconData,
+          iconData: data.faIconData.data,
           url: data.url,
         ))
     .toList(growable: false);

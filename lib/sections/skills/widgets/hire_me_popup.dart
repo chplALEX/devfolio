@@ -25,19 +25,19 @@ class HireMePopup {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               _contactButton(
-                iconData: FontAwesomeIcons.squareEnvelope,
+                iconData: FontAwesomeIcons.squareEnvelope.data,
                 iconColor: AppColors.email,
                 url: Contacts.email,
               ),
               Space.y1!,
               _contactButton(
-                iconData: FontAwesomeIcons.whatsapp,
+                iconData: FontAwesomeIcons.whatsapp.data,
                 iconColor: AppColors.whatsapp,
                 url: Contacts.whatsapp,
               ),
               Space.y1!,
               _contactButton(
-                iconData: FontAwesomeIcons.telegram,
+                iconData: FontAwesomeIcons.telegram.data,
                 iconColor: AppColors.telegram,
                 url: Contacts.telegram,
               ),

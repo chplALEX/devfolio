@@ -51,7 +51,7 @@ class NavBarDesktop extends StatelessWidget {
             inactiveTrackColor: Colors.grey,
             value: appProvider.isDark,
             onChanged: (value) => appProvider.setTheme(!value ? ThemeMode.light : ThemeMode.dark),
-            activeColor: AppTheme.c!.primary!,
+            activeThumbColor: AppTheme.c!.primary!,
           ),
           Space.x!,
         ],

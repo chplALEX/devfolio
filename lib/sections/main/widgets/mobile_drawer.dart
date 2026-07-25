@@ -35,7 +35,7 @@ class MobileDrawer extends StatelessWidget {
                   inactiveTrackColor: Colors.grey,
                   value: appProvider.isDark,
                   onChanged: (value) => appProvider.setTheme(value ? ThemeMode.dark : ThemeMode.light),
-                  activeColor: AppTheme.c!.primary,
+                  activeThumbColor: AppTheme.c!.primary,
                 ),
               ),
               const Divider(),
