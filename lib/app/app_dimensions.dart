@@ -13,7 +13,7 @@ class AppDimensions {
   static Size? size;
 
   static void init() {
-    ratio = UI.width! / UI.height!;
+    ratio = UI.height! > 0 ? UI.width! / UI.height! : 0;
     double pixelDensity = UI.mediaQuery().devicePixelRatio;
     ratio = (ratio) + ((pixelDensity + ratio) / 2);
 
