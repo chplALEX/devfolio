@@ -25,7 +25,7 @@ fvm flutter build ios --no-codesign
 ```
 
 - `analyze` exits with a failure code because of info-level deprecations: Flutter is moving `material.dart` and `cupertino.dart` to the `material_ui` and `cupertino_ui` packages. Look for errors and warnings, not the exit code.
-- `test/widget_test.dart` is the untouched counter template and always fails: it looks for widgets this app does not have and does not call `setupDI()`.
+- `test/widget_test.dart` holds the startup tests. They call `setupDI()` with mocked preferences and must not use `pumpAndSettle`, because the Home text animation never ends.
 - The Android build targets Java 21.
 
 ## Architecture

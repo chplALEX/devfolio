@@ -33,14 +33,13 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MultiProvider(
         providers: [
-          ChangeNotifierProvider(create: (_) => AppProvider()),
+          ChangeNotifierProvider(create: (_) => AppProvider()..init()),
           ChangeNotifierProvider(create: (_) => DrawerProvider()),
           ChangeNotifierProvider(create: (_) => ScrollProvider()),
           Provider(create: (_) => AppRepository(TableManager())),
         ],
         child: Consumer<AppProvider>(
           builder: (context, appProvider, _) {
-            appProvider.init();
             return MaterialApp(
               debugShowCheckedModeBanner: false,
               title: 'chplALEX | portfolio',
