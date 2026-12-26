@@ -48,7 +48,7 @@ final skillItems = List.generate(
 
 class Contacts {
   static const email = 'mailto:alex.elpern@gmail.com';
-  static const whatsapp = 'https://api.whatsapp.com/send?phone=9728258017';
+  static const whatsapp = 'https://api.whatsapp.com/send?phone=972538258017';
   static const telegram = 'https://t.me/chepel_alexander';
 }
 
@@ -72,7 +72,7 @@ final drawerItems = List.generate(
 class Sources {
   static const gitHub = 'https://github.com/chplalex';
   static const gitHubDevFolio = 'https://github.com/chplalex/devfolio';
-  static const resume = 'https://drive.google.com/file/d/1Ycw9YNnAFpIo3ewou42SZZnFqW8h436z/view?usp=sharing';
+  static const resume = 'https://docs.google.com/document/d/12B0_3qYAOoqzgnPboXihjVDkhM-H7QTK6BYuRiI_vnk/edit?usp=sharing';
 }
 
 const _socialData = [
@@ -92,7 +92,6 @@ class StaticUtils {
 
   // photos
   static const String mobilePhoto = 'assets/photos/mobile.png';
-  static const String coloredPhoto = 'assets/photos/colored.png';
   static const String blackWhitePhoto = 'assets/photos/black-white.png';
 
   // work

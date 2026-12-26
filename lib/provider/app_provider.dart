@@ -21,11 +21,10 @@ class AppProvider extends ChangeNotifier {
     final theme = stringTheme == null ? ThemeMode.light : themeMap[stringTheme];
 
     if (theme == null) {
-      await prefs.setString('theme', ThemeMode.light.toString().split(".").last);
-
-      _themeMode = ThemeMode.light;
+      await prefs.setString('theme', ThemeMode.light.name);
     }
-    _themeMode = theme!;
+
+    _themeMode = theme ?? ThemeMode.light;
 
     notifyListeners();
   }

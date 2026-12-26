@@ -27,9 +27,10 @@ final themeDark = ThemeData(
   fontFamily: fontFamily,
   splashColor: Colors.transparent,
   scaffoldBackgroundColor: Colors.black,
-  colorScheme: ColorScheme.fromSwatch(primarySwatch: Colors.red).copyWith(
-    secondary: const Color(0xffC0392B),
+  colorScheme: ColorScheme.fromSwatch(
+    primarySwatch: Colors.red,
+    accentColor: const Color(0xffC0392B),
+    cardColor: Colors.grey[800],
     brightness: Brightness.dark,
-    surface: Colors.grey[800],
   ),
 );

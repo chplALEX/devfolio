@@ -19,7 +19,7 @@ class Footer extends StatelessWidget {
     final flutterRecognizer = TapGestureRecognizer()..onTap = () => openURL(Sources.gitHubDevFolio);
 
     final labelText = localizations.translate("developed_with_love_label");
-    final labelStyle = TextStyle(color: AppTheme.c?.text);
+    final labelStyle = TextStyle(color: AppTheme.isDark(context) ? AppTheme.dark.text : AppTheme.light.text);
 
     return Container(
       margin: EdgeInsets.fromLTRB(0, size.height * 0.05, 0, 0),
