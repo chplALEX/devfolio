@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Alex Elpern's single-page developer portfolio in Flutter (web, Android, iOS), with Home, About, Skills, Projects and Contacts sections. It started as a fork of `mhmzdev/devfolio`, and some of the original author's content is still in place: the project links in `AppRepository.getProjects()` and the community logos and links in `lib/utils/work_utils.dart`.
 
+Web, Android and iOS are equal targets. The web version must be adaptive, with phone, tablet and desktop layouts. Check every change on all three platforms, on Web in a real browser at 390, 800 and 1440 px.
+
 The Dart package is named `folio`, so imports are `package:folio/...`.
 
 ## Commands
