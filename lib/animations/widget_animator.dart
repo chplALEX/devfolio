@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:folio/sections/main/widgets/section_visibility.dart';
 
 Timer? _timer;
 Duration _duration = const Duration();
@@ -50,14 +51,21 @@ class _AnimatorState extends State<_Animator> with SingleTickerProviderStateMixi
     super.initState();
     animationController = AnimationController(duration: const Duration(milliseconds: 290), vsync: this);
     animation = CurvedAnimation(parent: animationController!, curve: Curves.easeInOut);
-    timer = Timer(widget.time!, animationController!.forward);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (timer == null && SectionVisibility.of(context)) {
+      timer = Timer(widget.time!, animationController!.forward);
+    }
   }
 
   @override
   void dispose() {
     animationController!.dispose();
     super.dispose();
-    timer!.cancel();
+    timer?.cancel();
   }
 
   @override

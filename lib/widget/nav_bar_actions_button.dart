@@ -3,6 +3,7 @@ import 'package:folio/animations/entrance_fader.dart';
 import 'package:folio/provider/scroll_provider.dart';
 import 'package:folio/widget/localized_text.dart';
 import 'package:provider/provider.dart';
+import 'package:folio/app/app_extensions.dart';
 
 import '../app/app_theme.dart';
 import '../app/app_typography.dart';
@@ -20,6 +21,7 @@ class NavBarActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.watchWindowSize();
     final scrollProvider = Provider.of<ScrollProvider>(context);
 
     return EntranceFader(
@@ -33,7 +35,7 @@ class NavBarActionButton extends StatelessWidget {
           splashColor: Colors.white54,
           highlightColor: Colors.white54,
           hoverColor: AppTheme.c!.primary,
-          onPressed: () => scrollProvider.scroll(index),
+          onPressed: () => scrollProvider.scrollTo(index),
           child: Padding(
             padding: Space.all(0.5, 0.45),
             child: LocalizedText(labelKey, style: AppText.l1),

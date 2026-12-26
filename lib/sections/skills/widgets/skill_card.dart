@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:folio/widget/localized_text.dart';
 import 'package:provider/provider.dart';
+import 'package:folio/app/app_extensions.dart';
 
 import '../../../app/app_dimensions.dart';
 import '../../../app/app_theme.dart';
@@ -15,12 +16,14 @@ class SkillCard extends StatefulWidget {
   final String icon;
   final String titleKey;
   final List<String> descriptionKeys;
+  final double? width;
 
   const SkillCard({
     super.key,
     required this.icon,
     required this.titleKey,
     required this.descriptionKeys,
+    this.width,
   });
 
   @override
@@ -33,6 +36,7 @@ class _SkillCardState extends State<SkillCard> {
 
   @override
   Widget build(BuildContext context) {
+    context.watchWindowSize();
     final appProvider = Provider.of<AppProvider>(context);
 
     return InkWell(
@@ -45,7 +49,7 @@ class _SkillCardState extends State<SkillCard> {
         flipOnTouch: !kIsWeb,
         key: _cardKey,
         back: Container(
-          width: AppDimensions.normalize(100),
+          width: widget.width ?? AppDimensions.normalize(100),
           height: AppDimensions.normalize(80),
           padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
           decoration: BoxDecoration(
@@ -62,7 +66,7 @@ class _SkillCardState extends State<SkillCard> {
           child: ServiceCardBackWidget(descriptionKeys: widget.descriptionKeys),
         ),
         front: Container(
-          width: AppDimensions.normalize(100),
+          width: widget.width ?? AppDimensions.normalize(100),
           height: AppDimensions.normalize(80),
           padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
           decoration: BoxDecoration(

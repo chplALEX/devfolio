@@ -17,8 +17,8 @@ class HomeTablet extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
 
-    return SizedBox(
-      height: size.height * 1.02,
+    return ConstrainedBox(
+      constraints: BoxConstraints(minHeight: size.height * 1.02),
       child: Stack(
         children: [
           Positioned(

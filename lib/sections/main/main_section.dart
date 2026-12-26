@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:folio/app/app_extensions.dart';
 import 'package:folio/provider/drawer_provider.dart';
+import 'package:folio/provider/scroll_provider.dart';
 import 'package:folio/widget/arrow_on_top.dart';
 import 'package:provider/provider.dart';
 
@@ -17,6 +18,7 @@ class MainPage extends StatelessWidget {
   Widget build(BuildContext context) {
     App.init(context);
     final drawerProvider = Provider.of<DrawerProvider>(context);
+    final scrollProvider = Provider.of<ScrollProvider>(context, listen: false);
 
     return Scaffold(
       key: drawerProvider.key,
@@ -27,7 +29,10 @@ class MainPage extends StatelessWidget {
           children: [
             const MainBody(),
             const ArrowOnTop(),
-            context.isDesktop ? const NavBarDesktop() : const NavBarTablet(),
+            KeyedSubtree(
+              key: scrollProvider.headerKey,
+              child: context.isDesktop ? const NavBarDesktop() : const NavBarTablet(),
+            ),
           ],
         ),
       ),

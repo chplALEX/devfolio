@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:folio/app/app_extensions.dart';
 
 import '../../app/app_dimensions.dart';
 import '../../app/space.dart';
@@ -14,6 +15,7 @@ class ProjectsDesktop extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.watchWindowSize();
     return Container(
       padding: Space.h!,
       child: Column(

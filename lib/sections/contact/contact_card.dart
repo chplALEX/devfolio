@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:folio/provider/app_provider.dart';
 import 'package:provider/provider.dart';
@@ -16,6 +18,7 @@ class ContactCard extends StatefulWidget {
   final String title;
   final String description;
   final IconData? iconData;
+  final double? width;
 
   const ContactCard({
     super.key,
@@ -25,6 +28,7 @@ class ContactCard extends StatefulWidget {
     this.iconData,
     required this.title,
     required this.description,
+    this.width,
   });
 
   @override
@@ -40,6 +44,8 @@ class ContactCardState extends State<ContactCard> {
 
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
+    final contentHeight = widget.width == null ? min(height, AppDimensions.normalize(90) * 4.4) : height;
+    final isInline = widget.icon != null && width >= 950 && width <= 1135;
 
     return InkWell(
       hoverColor: Colors.transparent,
@@ -50,8 +56,9 @@ class ContactCardState extends State<ContactCard> {
       child: Container(
         margin: Space.h,
         padding: Space.all(),
-        width: AppDimensions.normalize(150),
-        height: AppDimensions.normalize(90),
+        width: widget.width ?? AppDimensions.normalize(150),
+        height: widget.width == null ? AppDimensions.normalize(90) : null,
+        constraints: widget.width == null ? null : BoxConstraints(minHeight: AppDimensions.normalize(90)),
         decoration: BoxDecoration(
           color: appProvider.isDark ? Colors.grey[900] : Colors.white,
           borderRadius: BorderRadius.circular(10),
@@ -64,13 +71,13 @@ class ContactCardState extends State<ContactCard> {
           ],
         ),
         child: Stack(
-          fit: StackFit.expand,
+          fit: widget.width == null ? StackFit.expand : StackFit.passthrough,
           children: [
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 if (widget.icon != null)
-                  (width > 1135 || width < 950)
+                  !isInline
                       ? Image.asset(widget.icon!, height: height * 0.05)
                       : Row(
                           mainAxisSize: MainAxisSize.min,
@@ -80,14 +87,15 @@ class ContactCardState extends State<ContactCard> {
                             LocalizedText(widget.title, style: AppText.b2b, textAlign: TextAlign.center),
                           ],
                         ),
-                if (widget.iconData != null) Icon(widget.iconData, color: AppTheme.c!.primary!, size: height * 0.1),
-                if (width > 1135 || width < 950) ...[
-                  SizedBox(height: height * 0.02),
+                if (widget.iconData != null)
+                  Icon(widget.iconData, color: AppTheme.c!.primary!, size: contentHeight * 0.1),
+                if (!isInline) ...[
+                  SizedBox(height: contentHeight * 0.02),
                   LocalizedText(widget.title, style: AppText.b2b, textAlign: TextAlign.center),
                 ],
-                SizedBox(height: height * 0.01),
+                SizedBox(height: contentHeight * 0.01),
                 LocalizedText(widget.description, textAlign: TextAlign.center),
-                SizedBox(height: height * 0.01),
+                SizedBox(height: contentHeight * 0.01),
               ],
             ),
             AnimatedOpacity(

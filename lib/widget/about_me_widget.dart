@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:folio/provider/app_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:folio/app/app_extensions.dart';
 
 import '../app/app_localizations.dart';
 import '../app/app_typography.dart';
@@ -13,6 +14,7 @@ class AboutMeWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.watchWindowSize();
     final appProvider = Provider.of<AppProvider>(context);
     final localizations = AppLocalizations.of(context);
     return Align(

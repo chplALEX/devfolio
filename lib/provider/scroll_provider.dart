@@ -1,39 +1,32 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
-import '../app/app_dimensions.dart';
+import '../app/app_constants.dart';
 
 class ScrollProvider extends ChangeNotifier {
   final scrollController = ScrollController();
+  final headerKey = GlobalKey();
+  final layoutChanges = ValueNotifier(0);
+  final sectionKeys = List.generate(drawerItems.length, (_) => GlobalKey(), growable: false);
 
   ScrollController get controller => scrollController;
 
-  void scroll(int index) {
-    double offset = index == 1
-        ? 270
-        : index == 2
-            ? 255
-            : index == 3
-                ? 250
-                : 245;
+  void scrollTo(int index) {
+    if (!controller.hasClients) {
+      return;
+    }
+    var offset = 0.0;
+    if (index != 0) {
+      final section = sectionKeys[index].currentContext?.findRenderObject();
+      if (section == null) {
+        return;
+      }
+      final header = headerKey.currentContext?.findRenderObject() as RenderBox?;
+      offset = RenderAbstractViewport.of(section).getOffsetToReveal(section, 0).offset - (header?.size.height ?? 0);
+    }
+    final position = controller.position;
     controller.animateTo(
-      AppDimensions.normalize(offset * index.toDouble()),
-      duration: const Duration(seconds: 1),
-      curve: Curves.easeInOut,
-    );
-  }
-
-  void scrollMobile(int index) {
-    double offset = index == 1
-        ? 290
-        : index == 2
-            ? 360
-            : index == 3
-                ? 300
-                : 310;
-    controller.animateTo(
-      AppDimensions.normalize(
-        offset * index.toDouble(),
-      ),
+      offset.clamp(position.minScrollExtent, position.maxScrollExtent),
       duration: const Duration(seconds: 1),
       curve: Curves.easeInOut,
     );

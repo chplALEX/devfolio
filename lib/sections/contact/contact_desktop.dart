@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:folio/app/app_extensions.dart';
 
 import '../../animations/widget_animator.dart';
 import '../../app/app_constants.dart';
@@ -13,6 +14,7 @@ class ContactDesktop extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.watchWindowSize();
     return Container(
       padding: Space.all(1, 1),
       child: Column(

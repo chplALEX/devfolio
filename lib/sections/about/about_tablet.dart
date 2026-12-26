@@ -96,9 +96,11 @@ class AboutTablet extends StatelessWidget {
                   ),
                 ),
               ),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Row(
                     children: WorkUtils.logos
                         .asMap()
                         .entries
@@ -109,7 +111,9 @@ class AboutTablet extends StatelessWidget {
                             height: WorkUtils.communityLogoHeight[e.key],
                           ),
                         )
-                        .toList()),
+                        .toList(),
+                  ),
+                ),
               ),
             ],
           )
