@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:folio/app/app_dimensions.dart';
 import 'package:folio/app/app_theme.dart';
+import 'package:folio/app/app_typography.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -20,6 +22,26 @@ void main() {
     expect(find.text('Elpern'), findsWidgets);
     expect(appProvider(tester).themeMode, ThemeMode.light);
   });
+
+  for (final emptySize in [Size.zero, const Size(400, 0), const Size(0, 800)]) {
+    testWidgets('app started in an empty ${emptySize.width}x${emptySize.height} window keeps valid sizes', (tester) async {
+      tester.view.physicalSize = emptySize;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await pumpApp(tester);
+      expect(tester.takeException(), isNull);
+      expect(AppDimensions.ratio.isFinite, isTrue);
+      expect(AppText.b1!.fontSize!.isFinite, isTrue);
+
+      tester.view.physicalSize = const Size(400, 800);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(tester.takeException(), isNull);
+      expect(AppDimensions.ratio, 1.875);
+      expect(find.text('Elpern'), findsWidgets);
+    });
+  }
 
   testWidgets('saved dark theme shows light text', (tester) async {
     await pumpApp(tester, preferences: {'theme': 'dark'});
