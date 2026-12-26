@@ -9,4 +9,9 @@ extension BuildContextExtension on BuildContext {
   }
 
   bool get isDesktop => MediaQuery.of(this).size.width >= 1000;
+
+  void watchWindowSize() {
+    MediaQuery.sizeOf(this);
+    MediaQuery.devicePixelRatioOf(this);
+  }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:folio/app/app_constants.dart';
 import 'package:folio/utils/utils.dart';
 import 'package:provider/provider.dart';
+import 'package:folio/app/app_extensions.dart';
 
 import '../../../animations/entrance_fader.dart';
 import '../../../app/app_theme.dart';
@@ -17,6 +18,7 @@ class NavBarDesktop extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.watchWindowSize();
     final appProvider = Provider.of<AppProvider>(context);
 
     return Container(
@@ -25,35 +27,45 @@ class NavBarDesktop extends StatelessWidget {
       child: Row(
         children: [
           const NavBarLogo(),
-          Space.xm!,
-          ...drawerItems.asMap().entries.map(
-                (entry) => NavBarActionButton(labelKey: entry.value.nameKey, index: entry.key),
-              ),
-          EntranceFader(
-            offset: const Offset(0, -10),
-            delay: const Duration(milliseconds: 100),
-            duration: const Duration(milliseconds: 250),
-            child: MaterialButton(
-              hoverColor: AppTheme.c?.primary?.withAlpha(150),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(5.0),
-                side: BorderSide(color: AppTheme.c!.primary!),
-              ),
-              onPressed: () => openURL(Sources.resume),
-              child: Padding(
-                padding: Space.all(1.25, 0.45),
-                child: LocalizedText('resume_label', style: AppText.l1b),
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerRight,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ...drawerItems.asMap().entries.map(
+                        (entry) => NavBarActionButton(labelKey: entry.value.nameKey, index: entry.key),
+                      ),
+                  EntranceFader(
+                    offset: const Offset(0, -10),
+                    delay: const Duration(milliseconds: 100),
+                    duration: const Duration(milliseconds: 250),
+                    child: MaterialButton(
+                      hoverColor: AppTheme.c?.primary?.withAlpha(150),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(5.0),
+                        side: BorderSide(color: AppTheme.c!.primary!),
+                      ),
+                      onPressed: () => openURL(Sources.resume),
+                      child: Padding(
+                        padding: Space.all(1.25, 0.45),
+                        child: LocalizedText('resume_label', style: AppText.l1b),
+                      ),
+                    ),
+                  ),
+                  Space.x!,
+                  Switch(
+                    inactiveTrackColor: Colors.grey,
+                    value: appProvider.isDark,
+                    onChanged: (value) => appProvider.setTheme(!value ? ThemeMode.light : ThemeMode.dark),
+                    activeThumbColor: AppTheme.c!.primary!,
+                  ),
+                  Space.x!,
+                ],
               ),
             ),
           ),
-          Space.x!,
-          Switch(
-            inactiveTrackColor: Colors.grey,
-            value: appProvider.isDark,
-            onChanged: (value) => appProvider.setTheme(!value ? ThemeMode.light : ThemeMode.dark),
-            activeThumbColor: AppTheme.c!.primary!,
-          ),
-          Space.x!,
         ],
       ),
     );

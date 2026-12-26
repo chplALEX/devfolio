@@ -1,11 +1,13 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:folio/app/app_extensions.dart';
 
 import '../../app/app_constants.dart';
 import '../../app/app_dimensions.dart';
 import '../../models/contact_item.dart';
 import '../../widget/section_heading.dart';
 import '../../widget/section_sub_heading.dart';
+import '../main/widgets/section_visibility.dart';
 import 'contact_card.dart';
 
 class ContactMobile extends StatelessWidget {
@@ -13,6 +15,7 @@ class ContactMobile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.watchWindowSize();
     return Column(
       children: [
         const SectionHeading("contact_section_header"),
@@ -22,7 +25,7 @@ class ContactMobile extends StatelessWidget {
           itemBuilder: (BuildContext context, int itemIndex, int i) => _buildItem(contactItems[i]),
           options: CarouselOptions(
             height: AppDimensions.normalize(110),
-            autoPlay: true,
+            autoPlay: SectionVisibility.of(context),
             autoPlayInterval: const Duration(seconds: 5),
             enlargeCenterPage: true,
             autoPlayCurve: Curves.fastOutSlowIn,

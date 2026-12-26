@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../responsive/responsive.dart';
 import 'skills_desktop.dart';
 import 'skills_mobile.dart';
+import 'skills_tablet.dart';
 
 class Skills extends StatelessWidget {
   const Skills({super.key});
@@ -10,7 +11,7 @@ class Skills extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const Responsive(
         mobile: SkillsMobile(),
-        tablet: SkillsMobile(),
+        tablet: SkillsTablet(),
         desktop: SkillsDesktop(),
       );
 }

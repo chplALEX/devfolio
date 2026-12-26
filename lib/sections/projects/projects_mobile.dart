@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../models/project_item.dart';
 import '../../widget/section_heading.dart';
 import '../../widget/section_sub_heading.dart';
+import '../main/widgets/section_visibility.dart';
 import 'project_card.dart';
 
 class ProjectsMobile extends StatelessWidget {
@@ -34,7 +35,7 @@ class ProjectsMobile extends StatelessWidget {
           },
           options: CarouselOptions(
             height: height * 0.4,
-            autoPlay: true,
+            autoPlay: SectionVisibility.of(context),
             autoPlayInterval: const Duration(seconds: 5),
             enlargeCenterPage: true,
             autoPlayCurve: Curves.fastOutSlowIn,

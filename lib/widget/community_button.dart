@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:folio/app/app_extensions.dart';
 
 import '../app/space.dart';
 import '../utils/utils.dart';
@@ -17,6 +18,7 @@ class CommunityIconBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.watchWindowSize();
     return Padding(
       padding: Space.h!,
       child: InkWell(

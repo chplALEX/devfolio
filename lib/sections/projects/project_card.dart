@@ -15,6 +15,7 @@ class ProjectCard extends StatefulWidget {
   final String icon;
   final String title;
   final String description;
+  final double? width;
 
   const ProjectCard({
     super.key,
@@ -22,6 +23,7 @@ class ProjectCard extends StatefulWidget {
     this.link,
     required this.title,
     required this.description,
+    this.width,
   });
 
   @override
@@ -37,6 +39,8 @@ class ProjectCardState extends State<ProjectCard> {
 
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
+    final isStacked = width > 1135 || width < 1000;
+    final iconHeight = height * (isStacked ? 0.05 : 0.03);
 
     return InkWell(
       hoverColor: Colors.transparent,
@@ -47,8 +51,9 @@ class ProjectCardState extends State<ProjectCard> {
       child: Container(
         margin: Space.h,
         padding: Space.all(),
-        width: AppDimensions.normalize(100),
-        height: AppDimensions.normalize(80),
+        width: widget.width ?? AppDimensions.normalize(100),
+        height: widget.width == null ? AppDimensions.normalize(80) : null,
+        constraints: widget.width == null ? null : BoxConstraints(minHeight: AppDimensions.normalize(80)),
         decoration: BoxDecoration(
           color: appProvider.isDark ? Colors.grey[900] : Colors.white,
           borderRadius: BorderRadius.circular(10),
@@ -61,21 +66,22 @@ class ProjectCardState extends State<ProjectCard> {
           ],
         ),
         child: Stack(
+          fit: widget.width == null ? StackFit.loose : StackFit.passthrough,
           children: [
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                  (width > 1135 || width < 950)
-                    ? Image.asset(widget.icon, height: height * 0.05)
+                isStacked
+                    ? Image.asset(widget.icon, height: iconHeight)
                     : Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Image.asset(widget.icon, height: height * 0.03),
+                          Image.asset(widget.icon, height: iconHeight),
                           SizedBox(width: width * 0.01),
                           LocalizedText(widget.title, style: AppText.b2b, textAlign: TextAlign.center),
                         ],
                       ),
-                if (width > 1135 || width < 950) ...[
+                if (isStacked) ...[
                   SizedBox(height: height * 0.02),
                   LocalizedText(widget.title, style: AppText.b2b, textAlign: TextAlign.center),
                 ],

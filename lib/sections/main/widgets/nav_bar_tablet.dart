@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:folio/app/app_extensions.dart';
 
 import '../../../app/app_dimensions.dart';
 import '../../../app/space.dart';
@@ -11,6 +12,7 @@ class NavBarTablet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.watchWindowSize();
     final drawerProvider = Provider.of<DrawerProvider>(context);
     return Padding(
       padding: Space.v!,

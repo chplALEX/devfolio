@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:folio/animations/entrance_fader.dart';
 import 'package:folio/provider/app_provider.dart';
@@ -22,10 +24,11 @@ class ArrowOnTopState extends State<ArrowOnTop> {
     final appProvider = Provider.of<AppProvider>(context);
     final scrollProvider = Provider.of<ScrollProvider>(context);
     final size = MediaQuery.of(context).size;
+    final iconSize = max(size.height * 0.05, 32.0);
 
     return Positioned(
       bottom: AppDimensions.normalize(30),
-      right: -7,
+      right: 0,
       child: EntranceFader(
         offset: const Offset(0, 20),
         child: Padding(
@@ -35,9 +38,12 @@ class ArrowOnTopState extends State<ArrowOnTop> {
             children: [
               InkWell(
                 borderRadius: BorderRadius.circular(8.0),
-                onTap: () => scrollProvider.scroll(0),
+                onTap: () => scrollProvider.scrollTo(0),
                 onHover: (isHovering) => setState(() => _isHover = isHovering),
                 child: Container(
+                  width: max(iconSize - 7, 48.0),
+                  height: max(iconSize, 48.0),
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: appProvider.isDark ? Colors.white : Colors.black,
                     borderRadius: const BorderRadius.only(
@@ -48,7 +54,7 @@ class ArrowOnTopState extends State<ArrowOnTop> {
                       if (_isHover) const BoxShadow(blurRadius: 12.0, offset: Offset(2.0, 3.0)),
                     ],
                   ),
-                  child: Icon(Icons.arrow_drop_up_outlined, color: AppTheme.c?.primary, size: size.height * 0.05),
+                  child: Icon(Icons.arrow_drop_up_outlined, color: AppTheme.c?.primary, size: iconSize),
                 ),
               ),
             ],

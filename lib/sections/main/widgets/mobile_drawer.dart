@@ -1,7 +1,10 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:folio/app/app_constants.dart';
 import 'package:folio/widget/localized_text.dart';
 import 'package:provider/provider.dart';
+import 'package:folio/app/app_extensions.dart';
 
 import '../../../app/app_theme.dart';
 import '../../../app/app_typography.dart';
@@ -15,6 +18,7 @@ class MobileDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.watchWindowSize();
     final appProvider = Provider.of<AppProvider>(context);
     final scrollProvider = Provider.of<ScrollProvider>(context);
 
@@ -22,53 +26,55 @@ class MobileDrawer extends StatelessWidget {
       child: Material(
         color: appProvider.isDark ? Colors.grey[900] : Colors.white,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(0, 25.0, 0, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Center(child: NavBarLogo()),
-              const Divider(),
-              ListTile(
-                leading: Icon(Icons.light_mode, color: AppTheme.c!.primary!),
-                title: const LocalizedText("dark_mode_label"),
-                trailing: Switch(
-                  inactiveTrackColor: Colors.grey,
-                  value: appProvider.isDark,
-                  onChanged: (value) => appProvider.setTheme(value ? ThemeMode.dark : ThemeMode.light),
-                  activeThumbColor: AppTheme.c!.primary,
+          padding: EdgeInsets.only(top: max(25.0, MediaQuery.paddingOf(context).top)),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Center(child: NavBarLogo()),
+                const Divider(),
+                ListTile(
+                  leading: Icon(Icons.light_mode, color: AppTheme.c!.primary!),
+                  title: const LocalizedText("dark_mode_label"),
+                  trailing: Switch(
+                    inactiveTrackColor: Colors.grey,
+                    value: appProvider.isDark,
+                    onChanged: (value) => appProvider.setTheme(value ? ThemeMode.dark : ThemeMode.light),
+                    activeThumbColor: AppTheme.c!.primary,
+                  ),
                 ),
-              ),
-              const Divider(),
-              ...drawerItems.asMap().entries.map(
-                    (entry) => Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: MaterialButton(
-                        hoverColor: AppTheme.c!.primary!.withAlpha(70),
-                        onPressed: () {
-                          scrollProvider.scrollMobile(entry.key);
-                          Navigator.pop(context);
-                        },
-                        child: ListTile(
-                          leading: Icon(entry.value.iconData, color: AppTheme.c!.primary),
-                          title: LocalizedText(entry.value.nameKey, style: AppText.l1),
+                const Divider(),
+                ...drawerItems.asMap().entries.map(
+                      (entry) => Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: MaterialButton(
+                          hoverColor: AppTheme.c!.primary!.withAlpha(70),
+                          onPressed: () {
+                            scrollProvider.scrollTo(entry.key);
+                            Navigator.pop(context);
+                          },
+                          child: ListTile(
+                            leading: Icon(entry.value.iconData, color: AppTheme.c!.primary),
+                            title: LocalizedText(entry.value.nameKey, style: AppText.l1),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: MaterialButton(
-                  hoverColor: AppTheme.c!.primary!.withAlpha(150),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(5.0), side: BorderSide(color: AppTheme.c!.primary!)),
-                  onPressed: () => openURL(Sources.resume),
-                  child: const ListTile(
-                    leading: Icon(Icons.book, color: Colors.red),
-                    title: LocalizedText('resume_label'),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: MaterialButton(
+                    hoverColor: AppTheme.c!.primary!.withAlpha(150),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(5.0), side: BorderSide(color: AppTheme.c!.primary!)),
+                    onPressed: () => openURL(Sources.resume),
+                    child: const ListTile(
+                      leading: Icon(Icons.book, color: Colors.red),
+                      title: LocalizedText('resume_label'),
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

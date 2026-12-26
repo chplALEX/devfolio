@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:folio/widget/localized_text.dart';
 import 'package:provider/provider.dart';
+import 'package:folio/app/app_extensions.dart';
 
 import '../../../app/app_dimensions.dart';
 import '../../../app/app_theme.dart';
@@ -15,6 +16,7 @@ class ServiceCardBackWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.watchWindowSize();
     final appProvider = Provider.of<AppProvider>(context);
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,

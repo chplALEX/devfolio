@@ -6,6 +6,7 @@ import '../../app/space.dart';
 import '../../models/skill_item.dart';
 import '../../widget/section_heading.dart';
 import '../../widget/section_sub_heading.dart';
+import '../main/widgets/section_visibility.dart';
 import 'widgets/skill_card.dart';
 
 class SkillsMobile extends StatelessWidget {
@@ -26,7 +27,7 @@ class SkillsMobile extends StatelessWidget {
           options: CarouselOptions(
             viewportFraction: 0.65,
             height: width < 450 ? height * 0.4 : height * 0.4,
-            autoPlay: true,
+            autoPlay: SectionVisibility.of(context),
             autoPlayInterval: const Duration(seconds: 5),
             enlargeCenterPage: true,
             autoPlayCurve: Curves.fastOutSlowIn,

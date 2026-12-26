@@ -6,23 +6,27 @@ import '../../data/app_repository.dart';
 import '../../models/project_item.dart';
 import 'projects_desktop.dart';
 import 'projects_mobile.dart';
+import 'projects_tablet.dart';
 
-//ignore: must_be_immutable
-class Projects extends StatelessWidget {
-  Projects({super.key});
+class Projects extends StatefulWidget {
+  const Projects({super.key});
 
-  Future<List<ProjectItem>>? _future;
+  @override
+  State<Projects> createState() => _ProjectsState();
+}
+
+class _ProjectsState extends State<Projects> {
+  late final Future<List<ProjectItem>> _future = Provider.of<AppRepository>(context, listen: false).getProjects();
 
   @override
   Widget build(BuildContext context) {
-    _future ??= Provider.of<AppRepository>(context).getProjects();
     return FutureBuilder<List<ProjectItem>>(
         future: _future,
         builder: (context, snapshot) {
           return snapshot.hasData
               ? Responsive(
                   mobile: ProjectsMobile(projects: snapshot.data!),
-                  tablet: ProjectsMobile(projects: snapshot.data!),
+                  tablet: ProjectsTablet(projects: snapshot.data!),
                   desktop: ProjectsDesktop(projects: snapshot.data!),
                 )
               : const SizedBox.shrink();
