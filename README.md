@@ -1,47 +1,74 @@
-## Let's recreate your Portfolio
+# DevFolio
 
-Be free to fork this project! 😄
+The developer portfolio of Alex Elpern, built with Flutter from one codebase for Web, Android and iOS.
 
-<img src="https://user-images.githubusercontent.com/43790152/171403666-468b63d9-52be-4ec6-9cdb-c08c0e9d18f3.png">
+<p align="center">
+  <img src="docs/screenshots/home_desktop.png" alt="Home page on desktop, light theme" height="380">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/home_phone.png" alt="Home page on a phone, dark theme" height="380">
+</p>
 
-<img src="https://user-images.githubusercontent.com/43790152/171403671-4e50f0a8-f73c-40f6-8628-547754afc2ef.png">
+## Status
 
-<br>
+| Platform | Status |
+|---|---|
+| Web | [chplalex.github.io/devfolio](https://chplalex.github.io/devfolio/) shows a "Coming soon" page for now |
+| Android | Not published yet |
+| iOS | Not published yet |
 
-<div align="center">
+I am working on the new version in the [`dev`](https://github.com/chplALEX/devfolio/tree/dev) branch. The screenshots above are from it.
 
-[![Open Source Love svg1](https://badges.frapsoft.com/os/v1/open-source.svg?v=103)](#)
-[![GitHub Forks](https://img.shields.io/github/forks/saadhaxxan/Car_Game_Python_Pygame.svg?style=social&label=Fork&maxAge=2592000)](https://github.com/m-hamzashakeel/DevFolio/fork)
-[![GitHub Issues](https://img.shields.io/github/issues/saadhaxxan/Car_Game_Python_Pygame.svg?style=flat&label=Issues&maxAge=2592000)](https://github.com/m-hamzashakeel/DevFolio/issues)
-[![contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat&label=Contributions&colorA=red&colorB=black	)](#)
+## Features
 
-</div>
+- Five sections on one page: Home, About, Skills, Projects and Contact
+- Separate layouts for phones, tablets and desktops that follow the window size
+- Light and dark themes, with the choice saved between visits
+- Texts kept in a JSON table, separate from the code, ready for more languages (English for now)
 
-## 🧑‍💻 Devfolio
-Is a multi-platform portfolio for developers available for mobile, windows and web. Includes the following sections:
-- Home
-- About
-- Services
-- Portfolio
-- Contact
+## Tech stack
 
-## 🔗 Useful links
+- Flutter 3.50.4 and Dart
+- [provider](https://pub.dev/packages/provider) for UI state and [get_it](https://pub.dev/packages/get_it) for dependency injection
+- Unit and widget tests, including layout tests for different screen sizes
+- GitHub Actions and GitHub Pages for the web version
 
-🌐 Web App: https://chplalex.github.io/devfolio
+## Run it locally
 
-📱 Android App: https://play.google.com/store/apps/details?id=com.chplalex.folio
+The Flutter version is pinned with [FVM](https://fvm.app), so install FVM first.
 
-## 🔑 License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE.md) file for details
+```bash
+git clone -b dev https://github.com/chplALEX/devfolio.git
+cd devfolio
+fvm install
+fvm flutter pub get
+fvm flutter run -d chrome
+```
 
-## 🧑 Author
+Run the tests:
 
-#### Alex Elpern aka chplALEX
+```bash
+fvm flutter test
+```
 
-[<img src="https://camo.githubusercontent.com/e9592fd6ea20b888ed3c7621d8c7257835af4f2e7232e92f5db4e9e2e4e91380/68747470733a2f2f6564656e742e6769746875622e696f2f537570657254696e7949636f6e732f696d616765732f7376672f6c696e6b6564696e2e737667?logo=linkedin&longCache=true&style=social&label=Connect" height="50" width="50">](https://www.linkedin.com/in/alex-elpern)
+## Project structure
 
-[<img src="https://camo.githubusercontent.com/79256dafb2a4640d2ef03249a1afc716cc5de12f2082b0b82c692b0163f6a955/68747470733a2f2f6564656e742e6769746875622e696f2f537570657254696e7949636f6e732f696d616765732f7376672f6769746875622e737667?logo=Github&longCache=true&style=social&label=Follow" height="50" width="50">](https://github.com/chplalex)
+| Folder | Contents |
+|---|---|
+| `lib/app` | Theme, sizes, constants, localization, dependency injection |
+| `lib/data` | Loading of texts and projects |
+| `lib/provider` | UI state: theme, drawer, page scroll |
+| `lib/sections` | The page sections, with phone, tablet and desktop variants |
+| `lib/widget` | Shared widgets |
+| `assets/tables` | All texts shown in the app |
 
-If you liked the repo then kindly support it by giving it a star ⭐!
+## Author
 
-©️ 2024 ALEX ELPERN aka alexCHPL
+Alex Elpern, Flutter and Android developer: [LinkedIn](https://www.linkedin.com/in/alex-elpern/) · [GitHub](https://github.com/chplALEX)
+
+## Credits
+
+This project started as a fork of [mhmzdev/devfolio](https://github.com/mhmzdev/devfolio) by Muhammad Hamza. Thank you for the original work!
+
+## License
+
+MIT, see [LICENSE.md](LICENSE.md).
